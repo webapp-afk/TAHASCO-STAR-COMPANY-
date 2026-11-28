@@ -101,10 +101,10 @@ export function AuthPages() {
   const heroImage = db.settings.logoDataUrl || BRAND_BANNER_SRC;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
-      {/* Left Brand Showcase Column */}
-      <div className="lg:w-[54%] bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-between">
-        <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-10 lg:p-14">
+    <div className="min-h-screen bg-slate-50 flex flex-col">
+      <div className="flex-1 flex flex-col lg:flex-row">
+        {/* Left Brand Showcase Column */}
+        <div className="lg:w-[54%] bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col items-center justify-center p-6 sm:p-10 lg:p-14">
           <div className="w-full max-w-2xl">
             <img
               src={heroImage}
@@ -118,24 +118,9 @@ export function AuthPages() {
           </p>
         </div>
 
-        <div className="bg-[#0A2259] text-white px-6 py-5 sm:px-10 lg:px-14 border-t-4 border-[#EA580C]">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div>
-              <p className="text-xs font-medium text-orange-300">Head Office</p>
-              <p className="mt-1 font-medium text-white">{db.settings.address}</p>
-            </div>
-            <div>
-              <p className="text-xs font-medium text-orange-300">Contact</p>
-              <p className="mt-1 font-medium text-white">{db.settings.phone}</p>
-              <p className="text-slate-200">{db.settings.email}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Auth Form Column */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-7 sm:p-8 shadow-sm">
+        {/* Right Auth Form Column */}
+        <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
+          <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-7 sm:p-8 shadow-sm">
           {screen === 'login' && (
             <>
               <div>
@@ -471,8 +456,24 @@ export function AuthPages() {
               )}
             </>
           )}
+          </div>
         </div>
       </div>
+
+      {/* Page Bottom Footer: Head Office & Contact Details */}
+      <footer className="bg-[#0A2259] text-white px-6 py-5 sm:px-10 lg:px-14 border-t-4 border-[#EA580C]">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <p className="text-xs font-medium text-orange-300">Head Office</p>
+            <p className="mt-1 font-medium text-white">{db.settings.address}</p>
+          </div>
+          <div className="sm:text-right">
+            <p className="text-xs font-medium text-orange-300">Contact</p>
+            <p className="mt-1 font-medium text-white">{db.settings.phone}</p>
+            <p className="text-slate-200">{db.settings.email}</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
