@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-expand,
+  .overflow-hidden,
+  .overflow-x-auto,
+  .overflow-y-auto {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  table {
+    page-break-inside: auto;
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-only-root {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-thermal-80mm {
+    width: 76mm !important;
+    max-width: 76mm !important;
+    margin: 0 auto !important;
+    padding: 3mm !important;
+    font-size: 11px !important;
+  }
+
+  .recharts-responsive-container,
+  .recharts-wrapper,
+  svg.recharts-surface {
+    max-width: 100% !important;
+  }
+
+  .print-a4 {
+    width: 100% !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 6mm !important;
+  }
+}
+
+.print-preview-sheet {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.print-preview-sheet .no-print,
+.print-preview-sheet .print\:hidden {
+  display: none !important;
+}
+
+.print-preview-sheet .hidden.print\:block,
+.print-preview-sheet .print\:block {
+  display: block !important;
+}
+
+.print-preview-sheet .print-expand,
+.print-preview-sheet .overflow-hidden,
+.print-preview-sheet .overflow-x-auto,
+.print-preview-sheet .overflow-y-auto {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.print-preview-sheet .recharts-responsive-container,
+.print-preview-sheet .recharts-wrapper,
+.print-preview-sheet svg.recharts-surface {
+  max-width: 100% !important;
+}
+
+.print-preview-sheet .print\:col-span-5 {
+  grid-column: span 5 / span 5 !important;
+}
+
+.print-preview-sheet .print\:col-span-12 {
+  grid-column: span 12 / span 12 !important;
+}
+
+.print-preview-sheet .print\:static {
+  position: static !important;
+}
+
+.print-preview-sheet .print\:border-none {
+  border: none !important;
+}
+
+.print-preview-sheet .print-thermal-80mm {
+  width: 304px !important;
+  max-width: 304px !important;
+  margin: 0 auto !important;
+  padding: 16px !important;
+  font-size: 12px !important;
+}
+
+.print-preview-sheet .print-a4 {
+  width: 100% !important;
+  max-width: 794px !important;
+  margin: 0 auto !important;
+  padding: 20px !important;
+}

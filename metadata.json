@@ -1,0 +1,6 @@
+{
+  "name": "TAHASCO STAR COMPANY — Inventory & Sales Management System",
+  "description": "Complete inventory, point-of-sale, receipt printing, and financial reporting ERP system for TAHASCO STAR COMPANY.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
